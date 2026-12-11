@@ -5,3 +5,4 @@ This file logs what I used it for and what I changed, updated as I go.
 
 - 2026-12-10: Claude walked me through installing the Flutter and Android toolchain and creating the project, giving me the terminal commands one at a time.
 - 2026-12-10: Claude wrote the design token files (colours, layout, typography, theme) and the WCAG contrast test in packages/wm_ui, and suggested bundling Poppins. I ran and verified them in the terminal.
+- 2026-12-11: Claude wrote the WmButton and WmStatusChip components in packages/wm_ui. I ran, analyzed and committed them.
