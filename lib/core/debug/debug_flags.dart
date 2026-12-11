@@ -15,3 +15,7 @@ final simulateDashboardFailureProvider =
 /// Makes the next liveness check fail, to show the Liveness failed screen.
 final simulateLivenessFailureProvider =
     NotifierProvider<DebugFlag, bool>(DebugFlag.new);
+
+/// Makes adding the card to a wallet fail with "card not eligible".
+final simulateWalletNotEligibleProvider =
+    NotifierProvider<DebugFlag, bool>(DebugFlag.new);

@@ -5,6 +5,7 @@ import 'package:wm_ui/wm_ui.dart';
 import 'core/settings/settings_providers.dart';
 import 'features/card/card_details_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
+import 'features/wallet/wallet_flow_screen.dart';
 
 class WiremitApp extends ConsumerWidget {
   const WiremitApp({super.key});
@@ -24,7 +25,13 @@ class WiremitApp extends ConsumerWidget {
           onStartVerification: () {},
           onManageCard: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => CardDetailsScreen(onAddToWallet: () {}),
+              builder: (cardContext) => CardDetailsScreen(
+                onAddToWallet: () => Navigator.of(cardContext).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WalletFlowScreen(),
+                  ),
+                ),
+              ),
             ),
           ),
           onSeeAllActivity: () {},
