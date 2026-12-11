@@ -11,6 +11,6 @@ This file logs what I used it for and what I changed, updated as I go.
 - 2026-12-11: I used  Claude to write the app shell: main.dart, app.dart and the settings providers (theme mode and hide balance). I ran it on the emulator.
 - 2026-12-11: I used Claude to write the sample dashboard.json and the activity generator script. I ran it and checked it produced 1,000 items.
 - 2026-12-11: I used Claude to write the domain models and DTOs (JSON to domain mapping). Unknown enum values throw instead of defaulting. I ran the analyzer on them.
-- 2026-12-11: Claude wrote the dashboard and activity providers. I ran the analyzer on them.
+- 2026-12-11:I used  Claude to write the dashboard and activity providers. I ran the analyzer on them.
 - 2026-12-11: I used Claude write the WmSkeleton loading component (pulsing placeholder, still under reduce motion). I ran the analyzer on it.
-- 2026-12-11: To to design the dashboard I used framer and generated the designes with claude which is much better with visiuls than claude.
+- 2026-12-11: To to design the dashboard I used framer and generated the designes with Gemini which is much better with visiuls than claude.
