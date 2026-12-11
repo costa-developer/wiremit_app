@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wm_ui/wm_ui.dart';
 
 import 'core/settings/settings_providers.dart';
+import 'features/card/card_details_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 
 class WiremitApp extends ConsumerWidget {
@@ -17,11 +18,17 @@ class WiremitApp extends ConsumerWidget {
       theme: WmTheme.light,
       darkTheme: WmTheme.dark,
       themeMode: themeMode,
-      // The three callbacks are wired as each flow is built.
-      home: DashboardScreen(
-        onStartVerification: () {},
-        onManageCard: () {},
-        onSeeAllActivity: () {},
+      // Builder gives us a context that sits below the Navigator.
+      home: Builder(
+        builder: (context) => DashboardScreen(
+          onStartVerification: () {},
+          onManageCard: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => CardDetailsScreen(onAddToWallet: () {}),
+            ),
+          ),
+          onSeeAllActivity: () {},
+        ),
       ),
     );
   }

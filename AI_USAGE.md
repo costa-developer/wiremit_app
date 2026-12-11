@@ -14,3 +14,4 @@ This file logs what I used it for and what I changed, updated as I go.
 - 2026-12-11:I used  Claude to write the dashboard and activity providers. I ran the analyzer on them.
 - 2026-12-11: I used Claude write the WmSkeleton loading component (pulsing placeholder, still under reduce motion). I ran the analyzer on it.
 - 2026-12-11: To to design the dashboard I used framer and generated the designes with Gemini which is much better with visiuls than claude.
+- 2026-12-11: I gave gemini step by step and direct instriction to make the card details screen and its providers (reveal timer, freeze, switches, limits sheet).
