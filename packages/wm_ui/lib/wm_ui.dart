@@ -1,5 +1,6 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+library;
+
+export 'src/tokens/wm_colors.dart';
+export 'src/tokens/wm_layout.dart';
+export 'src/tokens/wm_theme.dart';
+export 'src/tokens/wm_typography.dart';
