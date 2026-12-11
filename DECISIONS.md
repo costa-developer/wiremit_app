@@ -14,3 +14,4 @@
 - 2026-12-11: Dashboard state uses AsyncNotifier. Pull to refresh keeps old data on screen; Retry from the error state shows the skeleton again. Automatic provider retries are switched off so the error state stays visible.
 - 2026-12-11: Device auth uses local_auth behind a DeviceAuthService interface so screens and tests never touch the plugin. Android MainActivity extends FlutterFragmentActivity, which the biometric prompt needs.
 - 2026-12-11: Card details: Show details uses device auth, then a 30 s auto-hide timer; details also hide when the app leaves the foreground. Revealed number is a made-up sample and card data is never logged.
+- 2026-12-11: Liveness is a pure state machine (LivenessSession) driven by tick(): 4 of 5 checks in random order, 1.5 s hold per check, 10 s timeout per check, optional debug fail. No camera or ML involved, so it is unit-tested with simulated time.
