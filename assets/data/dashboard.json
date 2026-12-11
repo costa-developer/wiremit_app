@@ -1,0 +1,23 @@
+{
+  "customer": {
+    "id": "cus_001",
+    "first_name": "Rudo",
+    "last_name": "Moyo",
+    "phone_masked": "+263 77 ••• 4567"
+  },
+  "balance": {
+    "amount_minor": 124050,
+    "currency": "USD",
+    "updated_at": "2026-12-11T08:00:00Z"
+  },
+  "card": {
+    "id": "card_001",
+    "brand": "Visa",
+    "last4": "4417",
+    "expiry_month": 8,
+    "expiry_year": 29,
+    "holder_name": "Rudo Moyo",
+    "status": "active"
+  },
+  "identity_status": "not_started"
+}
