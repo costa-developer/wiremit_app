@@ -8,3 +8,4 @@ This file logs what I used it for and what I changed, updated as I go.
 - 2026-12-11:I used  Gemini to write the WmButton and WmStatusChip components in packages/wm_ui. I ran, analyzed and committed them.
 - 2026-12-11:I used  Gemini to write the amount display, wallet button, card tile, list row, segmented control, code input, camera frame, step indicator and the money formatter with its tests. I ran, analyzed and committed each one.
 - 2026-12-11: Claude wrote the amount display, wallet button, card tile, list row, segmented control, code input, camera frame, step indicator and the money formatter with its tests. I ran, analyzed and committed each one.
+- 2026-12-11: Claude wrote the app shell: main.dart, app.dart and the settings providers (theme mode and hide balance). I ran it on the emulator.

@@ -9,3 +9,4 @@
 - 2026-12-11: Kept package:flutter/material.dart although the analyzer marks it deprecated (Material is moving to material_ui). It still works on 3.50.1; revisit only if time allows.
 - 2026-12-11: Wallet button deliberately ignores brand tokens (Apple and Google require their own look and wording). Card tile artwork is the same in light and dark. Money is held as integer cents.
 - 2026-12-11: Wallet button deliberately ignores brand tokens (Apple and Google require their own look and wording). Card tile artwork is the same in light and dark. Money is held as integer cents.
+- 2026-12-11: State management is Riverpod (AsyncValue gives loading/error/data states; easy to fake in tests). shared_preferences stores the theme mode and the hide-balance choice.
