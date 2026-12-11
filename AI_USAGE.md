@@ -4,3 +4,4 @@ I used Claude (Anthropic) as an AI assistant while building this practical.
 This file logs what I used it for and what I changed, updated as I go.
 
 - 2026-12-10: Claude walked me through installing the Flutter and Android toolchain and creating the project, giving me the terminal commands one at a time.
+- 2026-12-10: Claude wrote the design token files (colours, layout, typography, theme) and the WCAG contrast test in packages/wm_ui, and suggested bundling Poppins. I ran and verified them in the terminal.
