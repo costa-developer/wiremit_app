@@ -13,3 +13,4 @@ This file logs what I used it for and what I changed, updated as I go.
 - 2026-12-11: I used Claude to write the domain models and DTOs (JSON to domain mapping). Unknown enum values throw instead of defaulting. I ran the analyzer on them.
 - 2026-12-11: Claude wrote the dashboard and activity providers. I ran the analyzer on them.
 - 2026-12-11: I used Claude write the WmSkeleton loading component (pulsing placeholder, still under reduce motion). I ran the analyzer on it.
+- 2026-12-11: To to design the dashboard I used framer and generated the designes with claude which is much better with visiuls than claude.

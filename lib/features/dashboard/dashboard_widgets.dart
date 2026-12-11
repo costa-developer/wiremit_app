@@ -1,0 +1,592 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:wm_ui/wm_ui.dart';
+
+import '../../core/formatting/date_formatter.dart';
+import '../../domain/models.dart';
+
+class SectionHeader extends StatelessWidget {
+  const SectionHeader({
+    super.key,
+    required this.title,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final String title;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: WmTypography.heading.copyWith(color: c.textPrimary),
+            ),
+          ),
+        ),
+        if (actionLabel != null)
+          WmButton(
+            label: actionLabel!,
+            onPressed: onAction,
+            variant: WmButtonVariant.text,
+            expand: false,
+          ),
+      ],
+    );
+  }
+}
+
+class DashboardHeader extends StatelessWidget {
+  const DashboardHeader({super.key, required this.customer});
+
+  final Customer customer;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Row(
+      children: [
+        WmInitialsAvatar(
+          name: customer.fullName,
+          size: 48,
+          image: const AssetImage('assets/images/tendai.jpg'),
+        ),
+        const SizedBox(width: WmSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                greetingFor(DateTime.now()),
+                style: WmTypography.caption.copyWith(color: c.textSecondary),
+              ),
+              Text(
+                customer.firstName,
+                style: WmTypography.heading.copyWith(color: c.textPrimary),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class BalanceCard extends StatelessWidget {
+  const BalanceCard({
+    super.key,
+    required this.balance,
+    required this.hidden,
+    required this.onToggleHidden,
+  });
+
+  final Balance balance;
+  final bool hidden;
+  final VoidCallback onToggleHidden;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(WmSpacing.lg),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(WmRadius.card),
+        border: Border.all(color: c.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Available balance',
+                  style: WmTypography.body.copyWith(color: c.textSecondary),
+                ),
+              ),
+              IconButton(
+                tooltip: hidden ? 'Show balance' : 'Hide balance',
+                onPressed: onToggleHidden,
+                iconSize: WmSizes.icon,
+                color: c.textSecondary,
+                icon: Icon(
+                  hidden
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                ),
+              ),
+            ],
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: WmAmountDisplay(
+              minorUnits: balance.minorUnits,
+              currency: balance.currency,
+              hidden: hidden,
+            ),
+          ),
+          const SizedBox(height: WmSpacing.sm),
+          Text(
+            'Updated just now',
+            style: WmTypography.caption.copyWith(color: c.textSecondary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class IdentityBanner extends StatelessWidget {
+  const IdentityBanner({
+    super.key,
+    required this.status,
+    required this.onStart,
+  });
+
+  final IdentityStatus status;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    switch (status) {
+      case IdentityStatus.verified:
+        return const Align(
+          alignment: Alignment.centerLeft,
+          child: WmStatusChip(
+            status: WmStatus.active,
+            label: 'Identity verified',
+          ),
+        );
+      case IdentityStatus.inReview:
+        return const _Banner(
+          title: 'Identity in review',
+          message:
+              'We are checking your documents. This usually takes a few minutes.',
+          trailing: WmStatusChip(status: WmStatus.pending, label: 'In review'),
+        );
+      case IdentityStatus.notStarted:
+        return _Banner(
+          title: 'Verify your identity',
+          message: 'Unlock your card. It takes about 2 minutes.',
+          trailing: WmButton(label: 'Start', onPressed: onStart, expand: false),
+        );
+    }
+  }
+}
+
+class _Banner extends StatelessWidget {
+  const _Banner({
+    required this.title,
+    required this.message,
+    required this.trailing,
+  });
+
+  final String title;
+  final String message;
+  final Widget trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    // At large text sizes the button moves below the text instead of
+    // squeezing it.
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final background = Color.alphaBlend(
+      c.warningContainer.withValues(alpha: 0.6),
+      c.surface,
+    );
+
+    final icon = Container(
+      width: 40,
+      height: 40,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: c.surface,
+        shape: BoxShape.circle,
+        border: Border.all(color: c.border),
+      ),
+      child: Icon(
+        Icons.verified_user_outlined,
+        size: WmSizes.icon,
+        color: c.primary,
+      ),
+    );
+
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: WmTypography.body.copyWith(
+            color: c.textPrimary,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        const SizedBox(height: WmSpacing.xs),
+        Text(
+          message,
+          style: WmTypography.caption.copyWith(color: c.textSecondary),
+        ),
+      ],
+    );
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(WmSpacing.lg),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(WmRadius.card),
+        border: Border.all(color: c.warning.withValues(alpha: 0.25)),
+      ),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    icon,
+                    const SizedBox(width: WmSpacing.md),
+                    Expanded(child: text),
+                  ],
+                ),
+                const SizedBox(height: WmSpacing.md),
+                trailing,
+              ],
+            )
+          : Row(
+              children: [
+                icon,
+                const SizedBox(width: WmSpacing.md),
+                Expanded(child: text),
+                const SizedBox(width: WmSpacing.md),
+                trailing,
+              ],
+            ),
+    );
+  }
+}
+
+class YourCardSection extends StatelessWidget {
+  const YourCardSection({
+    super.key,
+    required this.card,
+    required this.onManage,
+  });
+
+  final WiremitCard card;
+  final VoidCallback onManage;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    final chip = switch (card.walletStatus) {
+      WalletStatus.notAdded =>
+        const WmStatusChip(status: WmStatus.cancelled, label: 'Not in wallet'),
+      WalletStatus.appleWallet =>
+        const WmStatusChip(status: WmStatus.active, label: 'In Apple Wallet'),
+      WalletStatus.googleWallet =>
+        const WmStatusChip(status: WmStatus.active, label: 'In Google Wallet'),
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(
+          title: 'Your card',
+          actionLabel: 'Manage',
+          onAction: onManage,
+        ),
+        const SizedBox(height: WmSpacing.sm),
+        WmCardTile(
+          last4: card.last4,
+          holderName: card.holderName,
+          expiry: card.expiryLabel,
+        ),
+        const SizedBox(height: WmSpacing.md),
+        Row(
+          children: [
+            Icon(
+              Icons.account_balance_wallet_outlined,
+              size: WmSizes.icon,
+              color: c.textSecondary,
+            ),
+            const SizedBox(width: WmSpacing.sm),
+            Expanded(
+              child: Text(
+                'Digital wallet',
+                style: WmTypography.body.copyWith(color: c.textSecondary),
+              ),
+            ),
+            chip,
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class RecentActivitySection extends StatelessWidget {
+  const RecentActivitySection({
+    super.key,
+    required this.activity,
+    required this.onSeeAll,
+    required this.onRetry,
+  });
+
+  final AsyncValue<List<ActivityItem>> activity;
+  final VoidCallback onSeeAll;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionHeader(
+          title: 'Recent activity',
+          actionLabel: 'See all',
+          onAction: onSeeAll,
+        ),
+        activity.when(
+          loading: () => const _ActivitySkeleton(),
+          error: (_, _) => _InlineError(onRetry: onRetry),
+          data: (items) => items.isEmpty
+              ? const _EmptyActivity()
+              : Column(
+                  children: [
+                    for (final item in items.take(5)) ActivityRow(item: item),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class ActivityRow extends StatelessWidget {
+  const ActivityRow({super.key, required this.item});
+
+  final ActivityItem item;
+
+  WmStatus get _status => switch (item.status) {
+        ActivityStatus.pending => WmStatus.pending,
+        ActivityStatus.paid => WmStatus.paid,
+        ActivityStatus.failed => WmStatus.failed,
+        ActivityStatus.cancelled => WmStatus.cancelled,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    final when = formatActivityTime(item.createdAt, now: DateTime.now());
+    final money = MoneyFormatter.format(item.minorUnits, currency: item.currency);
+    final incoming = item.direction == ActivityDirection.incoming;
+    final shown = incoming ? '+$money' : money;
+
+    return WmListRow(
+      leading: WmInitialsAvatar(name: item.counterparty),
+      title: item.counterparty,
+      subtitle: when,
+      semanticLabel: '${item.counterparty}, ${incoming ? 'received' : 'sent'} '
+          '$money, ${item.status.name}, $when',
+      trailing: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            shown,
+            style: WmTypography.body.copyWith(
+              color: c.textPrimary,
+              fontWeight: FontWeight.w500,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          const SizedBox(height: WmSpacing.xs),
+          WmStatusChip(status: _status),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyActivity extends StatelessWidget {
+  const _EmptyActivity();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: WmSpacing.xl),
+      child: Center(
+        child: Text(
+          'No activity yet. Your payments will show up here.',
+          textAlign: TextAlign.center,
+          style: WmTypography.body.copyWith(color: c.textSecondary),
+        ),
+      ),
+    );
+  }
+}
+
+class _InlineError extends StatelessWidget {
+  const _InlineError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: WmSpacing.lg),
+      child: Column(
+        children: [
+          Text(
+            'We could not load your activity.',
+            textAlign: TextAlign.center,
+            style: WmTypography.body.copyWith(color: c.textSecondary),
+          ),
+          WmButton(
+            label: 'Try again',
+            onPressed: onRetry,
+            variant: WmButtonVariant.text,
+            expand: false,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivitySkeleton extends StatelessWidget {
+  const _ActivitySkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      label: 'Loading recent activity',
+      child: Column(
+        children: [
+          for (var i = 0; i < 3; i++)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: WmSpacing.sm),
+              child: Row(
+                children: [
+                  WmSkeleton(circle: true, height: 44),
+                  SizedBox(width: WmSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        WmSkeleton(width: 120, height: 14),
+                        SizedBox(height: WmSpacing.sm),
+                        WmSkeleton(width: 80, height: 12),
+                      ],
+                    ),
+                  ),
+                  WmSkeleton(width: 72, height: 20),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Whole-screen skeleton shown while the dashboard loads.
+class DashboardSkeleton extends StatelessWidget {
+  const DashboardSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      label: 'Loading your dashboard',
+      liveRegion: true,
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              WmSkeleton(circle: true, height: 48),
+              SizedBox(width: WmSpacing.md),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WmSkeleton(width: 100, height: 12),
+                  SizedBox(height: WmSpacing.sm),
+                  WmSkeleton(width: 70, height: 16),
+                ],
+              ),
+            ],
+          ),
+          SizedBox(height: WmSpacing.xl),
+          WmSkeleton(height: 132, radius: WmRadius.card),
+          SizedBox(height: WmSpacing.lg),
+          WmSkeleton(height: 72, radius: WmRadius.card),
+          SizedBox(height: WmSpacing.xl),
+          WmSkeleton(width: 110, height: 18),
+          SizedBox(height: WmSpacing.md),
+          WmSkeleton(width: 156, height: 98, radius: WmRadius.card),
+          SizedBox(height: WmSpacing.xl),
+          WmSkeleton(width: 150, height: 18),
+          SizedBox(height: WmSpacing.sm),
+          _ActivitySkeleton(),
+        ],
+      ),
+    );
+  }
+}
+
+/// Full-screen error with a retry button.
+class ErrorView extends StatelessWidget {
+  const ErrorView({super.key, required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(WmSpacing.screen),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.cloud_off_outlined, size: 48, color: c.textSecondary),
+            const SizedBox(height: WmSpacing.lg),
+            Text(
+              'Something went wrong',
+              textAlign: TextAlign.center,
+              style: WmTypography.title.copyWith(color: c.textPrimary),
+            ),
+            const SizedBox(height: WmSpacing.sm),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                message,
+                textAlign: TextAlign.center,
+                style: WmTypography.body.copyWith(color: c.textSecondary),
+              ),
+            ),
+            const SizedBox(height: WmSpacing.xl),
+            WmButton(label: 'Try again', onPressed: onRetry, expand: false),
+          ],
+        ),
+      ),
+    );
+  }
+}

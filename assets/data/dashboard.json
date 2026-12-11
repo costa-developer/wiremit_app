@@ -1,8 +1,8 @@
 {
   "customer": {
     "id": "cus_001",
-    "first_name": "Rudo",
-    "last_name": "Moyo",
+    "first_name": "Tendai",
+    "last_name": "Gumunyu",
     "phone_masked": "+263 77 ••• 4567"
   },
   "balance": {
@@ -16,7 +16,7 @@
     "last4": "4417",
     "expiry_month": 8,
     "expiry_year": 29,
-    "holder_name": "Rudo Moyo",
+    "holder_name": "Tendai Gumunyu",
     "status": "active"
   },
   "identity_status": "not_started"

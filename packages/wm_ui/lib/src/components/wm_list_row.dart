@@ -3,45 +3,7 @@ import 'package:flutter/material.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_theme.dart';
 import '../tokens/wm_typography.dart';
-
-/// Circle with initials, such as "RM". Decorative: screen readers skip it.
-class WmInitialsAvatar extends StatelessWidget {
-  const WmInitialsAvatar({super.key, required this.name, this.size = 44});
-
-  final String name;
-  final double size;
-
-  String get _initials {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
-    if (parts.isEmpty) return '?';
-    final first = parts.first[0];
-    final last = parts.length > 1 ? parts.last[0] : '';
-    return (first + last).toUpperCase();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.wm;
-    return ExcludeSemantics(
-      child: Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: c.neutralContainer,
-          shape: BoxShape.circle,
-        ),
-        child: Text(
-          _initials,
-          style: WmTypography.body.copyWith(
-            color: c.primary,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ),
-    );
-  }
-}
+import 'wm_avatar.dart';
 
 /// Row with optional leading widget, title, subtitle and trailing widget.
 /// Tappable when [onTap] is set, and then it keeps a 48 px touch target.
