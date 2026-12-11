@@ -4,3 +4,4 @@ export 'src/tokens/wm_colors.dart';
 export 'src/tokens/wm_layout.dart';
 export 'src/tokens/wm_theme.dart';
 export 'src/tokens/wm_typography.dart';
+export 'src/components/wm_button.dart';
