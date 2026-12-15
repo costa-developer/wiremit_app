@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../tokens/wm_layout.dart';
 import '../tokens/wm_theme.dart';
 import '../tokens/wm_typography.dart';
-import 'wm_avatar.dart';
 
 /// Row with optional leading widget, title, subtitle and trailing widget.
 /// Tappable when [onTap] is set, and then it keeps a 48 px touch target.

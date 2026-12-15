@@ -5,6 +5,7 @@ import 'package:wm_ui/wm_ui.dart';
 import 'core/settings/settings_providers.dart';
 import 'features/card/card_details_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
+import 'features/identity/identity_flow_screen.dart';
 import 'features/wallet/wallet_flow_screen.dart';
 
 class WiremitApp extends ConsumerWidget {
@@ -22,7 +23,9 @@ class WiremitApp extends ConsumerWidget {
       // Builder gives us a context that sits below the Navigator.
       home: Builder(
         builder: (context) => DashboardScreen(
-          onStartVerification: () {},
+          onStartVerification: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const IdentityFlowScreen()),
+          ),
           onManageCard: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (cardContext) => CardDetailsScreen(
