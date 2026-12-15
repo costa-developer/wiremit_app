@@ -115,6 +115,20 @@ class DashboardData {
   final WiremitCard card;
   final IdentityStatus identityStatus;
 
+  /// TODO: drop the demo card once the API returns several cards.
+  List<WiremitCard> get cards => [
+        card,
+        WiremitCard(
+          id: "demo-2",
+          brand: card.brand,
+          last4: "9021",
+          expiryMonth: 3,
+          expiryYear: 28,
+          holderName: card.holderName,
+          status: card.status,
+        ),
+      ];
+
   DashboardData copyWith({WiremitCard? card, IdentityStatus? identityStatus}) {
     return DashboardData(
       customer: customer,

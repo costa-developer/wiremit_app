@@ -65,7 +65,7 @@ class DashboardScreen extends ConsumerWidget {
                     onStart: onStartVerification,
                   ),
                   const SizedBox(height: WmSpacing.xl),
-                  YourCardSection(card: data.card, onManage: onManageCard),
+                  YourCardSection(cards: data.cards, onManage: onManageCard),
                   const SizedBox(height: WmSpacing.xl),
                   RecentActivitySection(
                     activity: activity,

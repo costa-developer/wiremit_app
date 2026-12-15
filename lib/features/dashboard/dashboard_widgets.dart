@@ -274,19 +274,36 @@ class _Banner extends StatelessWidget {
   }
 }
 
-class YourCardSection extends StatelessWidget {
+class YourCardSection extends StatefulWidget {
   const YourCardSection({
     super.key,
-    required this.card,
+    required this.cards,
     required this.onManage,
   });
 
-  final WiremitCard card;
+  final List<WiremitCard> cards;
   final VoidCallback onManage;
+
+  @override
+  State<YourCardSection> createState() => _YourCardSectionState();
+}
+
+class _YourCardSectionState extends State<YourCardSection> {
+  final _controller = PageController(viewportFraction: 0.88);
+  int _index = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.wm;
+    final cards = widget.cards;
+    final index = _index.clamp(0, cards.length - 1);
+    final card = cards[index];
     final chip = switch (card.walletStatus) {
       WalletStatus.notAdded =>
         const WmStatusChip(status: WmStatus.cancelled, label: 'Not in wallet'),
@@ -302,14 +319,52 @@ class YourCardSection extends StatelessWidget {
         SectionHeader(
           title: 'Your card',
           actionLabel: 'Manage',
-          onAction: onManage,
+          onAction: widget.onManage,
         ),
         const SizedBox(height: WmSpacing.sm),
-        WmCardTile(
-          last4: card.last4,
-          holderName: card.holderName,
-          expiry: card.expiryLabel,
+        LayoutBuilder(
+          builder: (context, box) {
+            final height = (box.maxWidth * 0.88 - WmSpacing.sm) / 1.586;
+            return SizedBox(
+              height: height,
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: cards.length,
+                onPageChanged: (i) => setState(() => _index = i),
+                itemBuilder: (context, i) {
+                  final item = cards[i];
+                  return Padding(
+                    padding: EdgeInsets.only(right: WmSpacing.sm),
+                    child: WmCardTile(
+                      last4: item.last4,
+                      holderName: item.holderName,
+                      expiry: item.expiryLabel,
+                    ),
+                  );
+                },
+              ),
+            );
+          },
         ),
+        if (cards.length > 1) ...[
+          const SizedBox(height: WmSpacing.sm),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 0; i < cards.length; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  width: i == index ? 18 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: i == index ? c.primary : c.border,
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: WmSpacing.md),
         Row(
           children: [
