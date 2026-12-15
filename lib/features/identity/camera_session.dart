@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -75,7 +73,8 @@ class CameraSession extends ChangeNotifier {
   /// Called when the app comes back to the foreground, for example from the
   /// system settings after the user changed the permission.
   Future<void> recheck() async {
-    final waiting = _state == CameraAccessState.denied ||
+    final waiting =
+        _state == CameraAccessState.denied ||
         _state == CameraAccessState.permanentlyDenied;
     if (waiting) await init();
   }

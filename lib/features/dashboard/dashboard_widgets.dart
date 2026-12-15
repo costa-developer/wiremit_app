@@ -540,7 +540,7 @@ class _InlineError extends StatelessWidget {
 }
 
 class ActivitySkeleton extends StatelessWidget {
-  const ActivitySkeleton();
+  const ActivitySkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
