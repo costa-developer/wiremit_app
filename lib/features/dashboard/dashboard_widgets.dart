@@ -246,7 +246,7 @@ class _Banner extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFC5DDD2), width: 0.8),
+        border: Border.all(color: borderColor, width: 0.8),
       ),
       child: stacked
           ? Column(

@@ -81,31 +81,42 @@ class CameraSession extends ChangeNotifier {
 
   Future<void> _start() async {
     _set(CameraAccessState.starting);
-    try {
-      final cameras = await availableCameras();
-      if (cameras.isEmpty) {
-        _set(CameraAccessState.unavailable);
-        return;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) {
+        // Some phones need a moment to release the other camera.
+        await Future<void>.delayed(const Duration(milliseconds: 1500));
+        if (_disposed) return;
       }
-      final description = cameras.firstWhere(
-        (c) => c.lensDirection == lens,
-        orElse: () => cameras.first,
-      );
-      final controller = CameraController(
-        description,
-        ResolutionPreset.medium,
-        enableAudio: false,
-      );
-      await controller.initialize();
-      if (_disposed) {
-        await controller.dispose();
+      CameraController? controller;
+      try {
+        final cameras = await availableCameras().timeout(const Duration(seconds: 5));
+        if (cameras.isEmpty) {
+          debugPrint('CameraSession: no cameras listed');
+          continue;
+        }
+        final description = cameras.firstWhere(
+          (c) => c.lensDirection == lens,
+          orElse: () => cameras.first,
+        );
+        controller = CameraController(
+          description,
+          ResolutionPreset.low,
+          enableAudio: false,
+        );
+        await controller.initialize().timeout(const Duration(seconds: 8));
+        if (_disposed) {
+          await controller.dispose();
+          return;
+        }
+        _controller = controller;
+        _set(CameraAccessState.ready);
         return;
+      } on Object catch (error, stack) {
+        debugPrint("CameraSession: start failed (attempt ${attempt + 1}): $error\n$stack");
+        await controller?.dispose();
       }
-      _controller = controller;
-      _set(CameraAccessState.ready);
-    } on Exception {
-      _set(CameraAccessState.unavailable);
     }
+    _set(CameraAccessState.unavailable);
   }
 
   /// Takes a photo and returns its bytes, or null if it did not work.

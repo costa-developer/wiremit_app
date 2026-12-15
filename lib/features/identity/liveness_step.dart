@@ -61,7 +61,7 @@ class _LivenessStepState extends ConsumerState<LivenessStep>
 
   bool get _canStart =>
       _session == null &&
-      (_camera.isReady || _camera.state == CameraAccessState.unavailable);
+      _camera.state != CameraAccessState.needsExplanation;
 
   void _start() {
     final order = LivenessCheck.randomOrder(Random());

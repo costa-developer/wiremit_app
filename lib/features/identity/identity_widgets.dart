@@ -83,10 +83,10 @@ class CameraAccessPanel extends StatelessWidget {
       CameraAccessState.unavailable => (
           Icons.videocam_off_outlined,
           'No camera found',
-          'This device has no camera, so you are seeing a simulated preview. '
+          'We could not start the camera, so you are seeing a simulated preview. '
               'You can still complete the steps.',
-          null,
-          null,
+          'Try camera again',
+          session.init,
         ),
       _ => (Icons.photo_camera_outlined, '', '', null, null),
     };
