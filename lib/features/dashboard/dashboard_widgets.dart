@@ -763,18 +763,20 @@ class ActivityLeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = _merchantIcon(item.counterparty);
-    if (icon == null) return WmInitialsAvatar(name: item.counterparty);
     final c = context.wm;
+    final icon = _merchantIcon(item.counterparty) ?? Icons.person_rounded;
     return Container(
-      width: 40,
-      height: 40,
+      width: 44,
+      height: 44,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Color.alphaBlend(c.primary.withValues(alpha: 0.10), c.surface),
-        shape: BoxShape.circle,
+        color: Color.alphaBlend(
+          c.textSecondary.withValues(alpha: 0.10),
+          c.surface,
+        ),
+        borderRadius: BorderRadius.circular(12),
       ),
-      child: Icon(icon, size: 20, color: c.primary),
+      child: Icon(icon, size: 22, color: c.textSecondary),
     );
   }
 }
