@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "za.co.tendai.wiremit_app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
