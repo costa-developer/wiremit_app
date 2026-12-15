@@ -74,6 +74,19 @@ class DashboardHeader extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(width: WmSpacing.md),
+        IconButton(
+          tooltip: 'Notifications',
+          iconSize: WmSizes.icon,
+          color: c.textPrimary,
+          icon: const Icon(Icons.notifications_none_rounded),
+          onPressed: () {
+            // TODO: open the notifications screen once it exists.
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('No new notifications')),
+            );
+          },
+        ),
       ],
     );
   }
@@ -170,8 +183,7 @@ class IdentityBanner extends StatelessWidget {
       case IdentityStatus.inReview:
         return const _Banner(
           title: 'Identity in review',
-          message:
-              'We are checking your documents. This usually takes a few minutes.',
+          message: 'We are checking your documents. This usually takes a few minutes.',
           trailing: WmStatusChip(status: WmStatus.pending, label: 'In review'),
         );
       case IdentityStatus.notStarted:
@@ -305,12 +317,18 @@ class _YourCardSectionState extends State<YourCardSection> {
     final index = _index.clamp(0, cards.length - 1);
     final card = cards[index];
     final chip = switch (card.walletStatus) {
-      WalletStatus.notAdded =>
-        const WmStatusChip(status: WmStatus.cancelled, label: 'Not in wallet'),
-      WalletStatus.appleWallet =>
-        const WmStatusChip(status: WmStatus.active, label: 'In Apple Wallet'),
-      WalletStatus.googleWallet =>
-        const WmStatusChip(status: WmStatus.active, label: 'In Google Wallet'),
+      WalletStatus.notAdded => const WmStatusChip(
+        status: WmStatus.cancelled,
+        label: 'Not in wallet',
+      ),
+      WalletStatus.appleWallet => const WmStatusChip(
+        status: WmStatus.active,
+        label: 'In Apple Wallet',
+      ),
+      WalletStatus.googleWallet => const WmStatusChip(
+        status: WmStatus.active,
+        label: 'In Google Wallet',
+      ),
     };
 
     return Column(
@@ -432,17 +450,20 @@ class ActivityRow extends StatelessWidget {
   final ActivityItem item;
 
   WmStatus get _status => switch (item.status) {
-        ActivityStatus.pending => WmStatus.pending,
-        ActivityStatus.paid => WmStatus.paid,
-        ActivityStatus.failed => WmStatus.failed,
-        ActivityStatus.cancelled => WmStatus.cancelled,
-      };
+    ActivityStatus.pending => WmStatus.pending,
+    ActivityStatus.paid => WmStatus.paid,
+    ActivityStatus.failed => WmStatus.failed,
+    ActivityStatus.cancelled => WmStatus.cancelled,
+  };
 
   @override
   Widget build(BuildContext context) {
     final c = context.wm;
     final when = formatActivityTime(item.createdAt, now: DateTime.now());
-    final money = MoneyFormatter.format(item.minorUnits, currency: item.currency);
+    final money = MoneyFormatter.format(
+      item.minorUnits,
+      currency: item.currency,
+    );
     final incoming = item.direction == ActivityDirection.incoming;
     final shown = incoming ? '+$money' : money;
 
@@ -450,7 +471,8 @@ class ActivityRow extends StatelessWidget {
       leading: WmInitialsAvatar(name: item.counterparty),
       title: item.counterparty,
       subtitle: when,
-      semanticLabel: '${item.counterparty}, ${incoming ? 'received' : 'sent'} '
+      semanticLabel:
+          '${item.counterparty}, ${incoming ? 'received' : 'sent'} '
           '$money, ${item.status.name}, $when',
       trailing: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
