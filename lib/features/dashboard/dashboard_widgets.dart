@@ -359,7 +359,7 @@ class RecentActivitySection extends StatelessWidget {
           onAction: onSeeAll,
         ),
         activity.when(
-          loading: () => const _ActivitySkeleton(),
+          loading: () => const ActivitySkeleton(),
           error: (_, _) => _InlineError(onRetry: onRetry),
           data: (items) => items.isEmpty
               ? const _EmptyActivity()
@@ -468,8 +468,8 @@ class _InlineError extends StatelessWidget {
   }
 }
 
-class _ActivitySkeleton extends StatelessWidget {
-  const _ActivitySkeleton();
+class ActivitySkeleton extends StatelessWidget {
+  const ActivitySkeleton();
 
   @override
   Widget build(BuildContext context) {
@@ -543,7 +543,7 @@ class DashboardSkeleton extends StatelessWidget {
           SizedBox(height: WmSpacing.xl),
           WmSkeleton(width: 150, height: 18),
           SizedBox(height: WmSpacing.sm),
-          _ActivitySkeleton(),
+          ActivitySkeleton(),
         ],
       ),
     );

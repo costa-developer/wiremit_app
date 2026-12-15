@@ -15,3 +15,5 @@
 - 2026-12-11: Device auth uses local_auth behind a DeviceAuthService interface so screens and tests never touch the plugin. Android MainActivity extends FlutterFragmentActivity, which the biometric prompt needs.
 - 2026-12-11: Card details: Show details uses device auth, then a 30 s auto-hide timer; details also hide when the app leaves the foreground. Revealed number is a made-up sample and card data is never logged.
 - 2026-12-11: Liveness is a pure state machine (LivenessSession) driven by tick(): 4 of 5 checks in random order, 1.5 s hold per check, 10 s timeout per check, optional debug fail. No camera or ML involved, so it is unit-tested with simulated time.
+- 2026-12-15: Identity images are encrypted with AES-256-GCM before touching disk; the random key lives in secure storage; images are deleted on submit, on abandon (provider disposes) and by deleteAll. Camera permission is asked just in time after an explanation, with denied, permanently denied (open settings) and no-camera (simulated preview) states. Liveness stays mocked.
+- 2026-12-15: Used file_picker for both file upload and gallery choice, so image_picker is not needed (fewer dependencies).
