@@ -126,7 +126,7 @@ flutter_launcher_icons:
 
 flutter_native_splash:
   color: "#0E1414"
-  image: assets/images/logo_foreground.png
+  image: assets/images/splash_logo.png
   android_12:
     color: "#0E1414"
     image: assets/images/logo_foreground.png
