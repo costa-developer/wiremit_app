@@ -33,13 +33,10 @@ class PluginFilePickerService implements FilePickerService {
     if (files.isEmpty) return null;
     final file = files.first;
 
-    // Use the bytes if the plugin returned them, otherwise read the file.
-    Uint8List? bytes = file.bytes;
+    // This version returns a file path, not the bytes, so read the file.
     final path = file.path;
-    if (bytes == null && path != null) {
-      bytes = await File(path).readAsBytes();
-    }
-    if (bytes == null) return null;
+    if (path == null) return null;
+    final Uint8List bytes = await File(path).readAsBytes();
     return PickedFile(name: file.name, bytes: bytes, sizeBytes: bytes.length);
   }
 }
