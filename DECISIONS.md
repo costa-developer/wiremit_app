@@ -19,3 +19,4 @@
 - 2026-12-15: Used file_picker for both file upload and gallery choice, so image_picker is not needed (fewer dependencies).
 - 2026-12-15: Component gallery shows every wm_ui component in each state under both themes at once (a Theme widget per panel), opened from Profile > Design.
 - 2026-12-15: KNOWN ISSUE: on my Samsung test phone the front camera fails to initialise inside the camera plugin (camera_android_camerax: null check in initializeCamera). The app falls back to the simulated preview so the liveness flow can still be completed. Not fixed; listed in the README.
+- 2026-12-15: CI (GitHub Actions) runs analyze (info-level deprecation notes do not fail it) and the tests on every push. Golden tests are tagged and skipped on CI because goldens drawn on macOS differ from Linux; they run locally with flutter test --tags golden in packages/wm_ui.

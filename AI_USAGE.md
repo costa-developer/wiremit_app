@@ -17,3 +17,4 @@ This file logs what I used it for and what I changed, updated as I go.
 - 2026-12-11: I gave gemini step by step and direct instriction to make the card details screen and its providers (reveal timer, freeze, switches, limits sheet).
 - 2026-12-15: I used Gemine Hydrogen to  write the component gallery screen, the bottom navigation shell, the activity list and the profile and debug settings screen.
 - 2026-12-15: Claude also helped with: fixing the Android launch problem (Kotlin plugin, compileSdk 37), the card pager with dots, the redesigned identity banner and card face (WmCardTile), the notification bell, activity category icons and amounts, extra demo data, screenshots, and camera start retries. I reviewed and ran each change on my phone.
+- 2026-12-15: Claude wrote the widget tests (dashboard loaded and error-with-retry), the golden test for the status chips, and the CI workflow.
