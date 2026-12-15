@@ -107,53 +107,135 @@ class BalanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.wm;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(WmSpacing.lg),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(WmRadius.card),
-        border: Border.all(color: c.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Available balance',
-                  style: WmTypography.body.copyWith(color: c.textSecondary),
-                ),
-              ),
-              IconButton(
-                tooltip: hidden ? 'Show balance' : 'Hide balance',
-                onPressed: onToggleHidden,
-                iconSize: WmSizes.icon,
-                color: c.textSecondary,
-                icon: Icon(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              'Total balance',
+              style: WmTypography.body.copyWith(color: c.textSecondary),
+            ),
+            const SizedBox(width: WmSpacing.xs),
+            InkWell(
+              onTap: onToggleHidden,
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(
                   hidden
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
+                  size: 18,
+                  color: c.textSecondary,
                 ),
               ),
-            ],
+            ),
+          ],
+        ),
+        const SizedBox(height: WmSpacing.xs),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: WmAmountDisplay(
+            minorUnits: balance.minorUnits,
+            currency: balance.currency,
+            hidden: hidden,
           ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: WmAmountDisplay(
-              minorUnits: balance.minorUnits,
-              currency: balance.currency,
-              hidden: hidden,
+        ),
+      ],
+    );
+  }
+}
+
+class QuickActionsRow extends StatelessWidget {
+  const QuickActionsRow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    void soon(String name) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('$name is coming soon')));
+    }
+
+    return Row(
+      children: [
+        _QuickAction(
+          icon: Icons.north_east_rounded,
+          label: 'Send',
+          onTap: () => soon('Send'),
+        ),
+        _QuickAction(
+          icon: Icons.add_rounded,
+          label: 'Add money',
+          onTap: () => soon('Add money'),
+        ),
+        _QuickAction(
+          icon: Icons.south_west_rounded,
+          label: 'Request',
+          onTap: () => soon('Request'),
+        ),
+        _QuickAction(
+          icon: Icons.more_horiz_rounded,
+          label: 'More',
+          onTap: () => soon('More'),
+        ),
+      ],
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.wm;
+    return Expanded(
+      child: Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Color.alphaBlend(
+                      c.primary.withValues(alpha: 0.10),
+                      c.surface,
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(icon, size: 22, color: c.primary),
+                ),
+                const SizedBox(height: WmSpacing.xs),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: WmTypography.caption.copyWith(color: c.textPrimary),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: WmSpacing.sm),
-          Text(
-            'Updated just now',
-            style: WmTypography.caption.copyWith(color: c.textSecondary),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -216,19 +298,11 @@ class _Banner extends StatelessWidget {
     final background = const Color(0xFFDDEEE6);
 
     final icon = Container(
-      width: 40,
-      height: 40,
+      width: 36,
+      height: 36,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: c.surface,
-        shape: BoxShape.circle,
-        border: Border.all(color: c.border),
-      ),
-      child: Icon(
-        Icons.verified_user_outlined,
-        size: WmSizes.icon,
-        color: c.primary,
-      ),
+      decoration: BoxDecoration(color: c.surface, shape: BoxShape.circle),
+      child: Icon(Icons.verified_user_outlined, size: 18, color: c.primary),
     );
 
     final text = Column(
@@ -237,25 +311,29 @@ class _Banner extends StatelessWidget {
         Text(
           title,
           style: WmTypography.body.copyWith(
+            fontSize: 14,
             color: c.textPrimary,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: WmSpacing.xs),
+        const SizedBox(height: 2),
         Text(
           message,
-          style: WmTypography.caption.copyWith(color: c.textSecondary),
+          style: WmTypography.caption.copyWith(
+            fontSize: 12,
+            color: c.textSecondary,
+          ),
         ),
       ],
     );
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(WmSpacing.lg),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(WmRadius.card),
-        border: Border.all(color: const Color(0xFFC5DDD2)),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFC5DDD2), width: 0.8),
       ),
       child: stacked
           ? Column(
@@ -435,7 +513,16 @@ class RecentActivitySection extends StatelessWidget {
               ? const _EmptyActivity()
               : Column(
                   children: [
-                    for (final item in items.take(5)) ActivityRow(item: item),
+                    for (var i = 0; i < items.take(5).length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          thickness: 0.6,
+                          indent: 56,
+                          color: context.wm.border,
+                        ),
+                      ActivityRow(item: items[i]),
+                    ],
                   ],
                 ),
         ),
@@ -465,7 +552,8 @@ class ActivityRow extends StatelessWidget {
       currency: item.currency,
     );
     final incoming = item.direction == ActivityDirection.incoming;
-    final shown = incoming ? '+$money' : money;
+    final shown = incoming ? '+$money' : '-$money';
+    final showChip = item.status != ActivityStatus.paid;
 
     return WmListRow(
       leading: ActivityLeading(item: item),
@@ -481,13 +569,15 @@ class ActivityRow extends StatelessWidget {
           Text(
             shown,
             style: WmTypography.body.copyWith(
-              color: c.textPrimary,
-              fontWeight: FontWeight.w500,
+              color: incoming ? const Color(0xFF2E7D5B) : c.textPrimary,
+              fontWeight: FontWeight.w600,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          const SizedBox(height: WmSpacing.xs),
-          WmStatusChip(status: _status),
+          if (showChip) ...[
+            const SizedBox(height: WmSpacing.xs),
+            WmStatusChip(status: _status),
+          ],
         ],
       ),
     );
