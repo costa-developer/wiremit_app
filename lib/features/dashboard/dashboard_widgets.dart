@@ -468,7 +468,7 @@ class ActivityRow extends StatelessWidget {
     final shown = incoming ? '+$money' : money;
 
     return WmListRow(
-      leading: WmInitialsAvatar(name: item.counterparty),
+      leading: ActivityLeading(item: item),
       title: item.counterparty,
       subtitle: when,
       semanticLabel:
@@ -661,6 +661,120 @@ class ErrorView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Leading visual for an activity row: a category icon for known merchants,
+/// initials for people and anything we cannot classify.
+class ActivityLeading extends StatelessWidget {
+  const ActivityLeading({super.key, required this.item});
+
+  final ActivityItem item;
+
+  static IconData? _merchantIcon(String name) {
+    final n = name.toLowerCase();
+    bool has(List<String> keys) => keys.any(n.contains);
+
+    if (has(['starbucks', 'coffee', 'cafe', 'café', 'espresso', 'bakery'])) {
+      return Icons.local_cafe_outlined;
+    }
+    if (has([
+      'restaurant',
+      'kfc',
+      'nando',
+      'mcdonald',
+      'burger',
+      'pizza',
+      'steers',
+      'wimpy',
+      'uber eats',
+      'mr d',
+    ])) {
+      return Icons.restaurant_outlined;
+    }
+    if (has([
+      'woolworths',
+      'checkers',
+      'pick n pay',
+      'spar',
+      'shoprite',
+      'supermarket',
+      'grocer',
+      'food lover',
+    ])) {
+      return Icons.shopping_basket_outlined;
+    }
+    if (has(['engen', 'shell', 'bp ', 'sasol', 'total', 'petrol', 'fuel'])) {
+      return Icons.local_gas_station_outlined;
+    }
+    if (has(['uber', 'bolt', 'taxi', 'gautrain', 'parking'])) {
+      return Icons.directions_car_outlined;
+    }
+    if (has([
+      'netflix',
+      'showmax',
+      'spotify',
+      'dstv',
+      'cinema',
+      'ster-kinekor',
+    ])) {
+      return Icons.movie_outlined;
+    }
+    if (has(['vodacom', 'mtn', 'telkom', 'cell c', 'airtime', 'data'])) {
+      return Icons.phone_android_outlined;
+    }
+    if (has(['eskom', 'electricity', 'water', 'municipal', 'prepaid'])) {
+      return Icons.bolt_outlined;
+    }
+    if (has([
+      'pharmacy',
+      'clicks',
+      'dis-chem',
+      'dischem',
+      'doctor',
+      'clinic',
+    ])) {
+      return Icons.local_pharmacy_outlined;
+    }
+    if (has([
+      'amazon',
+      'takealot',
+      'mr price',
+      'zara',
+      'h&m',
+      'shop',
+      'store',
+    ])) {
+      return Icons.shopping_bag_outlined;
+    }
+    if (has([
+      'airline',
+      'flysafair',
+      'airways',
+      'hotel',
+      'airbnb',
+      'booking',
+    ])) {
+      return Icons.flight_outlined;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = _merchantIcon(item.counterparty);
+    if (icon == null) return WmInitialsAvatar(name: item.counterparty);
+    final c = context.wm;
+    return Container(
+      width: 40,
+      height: 40,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(c.primary.withValues(alpha: 0.10), c.surface),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: 20, color: c.primary),
     );
   }
 }
