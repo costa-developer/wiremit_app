@@ -162,15 +162,7 @@ class _CardSummary extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SizedBox(
-            width: 88,
-            child: WmCardTile(
-              last4: card.last4,
-              holderName: card.holderName,
-              expiry: card.expiryLabel,
-              compact: true,
-            ),
-          ),
+          WmCardThumbnail(last4: card.last4),
           const SizedBox(width: WmSpacing.md),
           Expanded(
             child: Column(

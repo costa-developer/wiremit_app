@@ -26,9 +26,9 @@ class WmCardTile extends StatelessWidget {
   final String? revealedNumber;
 
   // Card artwork is brand imagery: same in light and dark.
-  static const Color _top = Color(0xFF1D4745);
-  static const Color _bottom = Color(0xFF0B1B1B);
-  static const Color _ink = Color(0xFFFFFFFF);
+  static const Color brandTop = Color(0xFF1D4745);
+  static const Color brandBottom = Color(0xFF0B1B1B);
+  static const Color brandInk = Color(0xFFFFFFFF);
   static const double _aspectRatio = 1.586;
 
   @override
@@ -47,7 +47,7 @@ class WmCardTile extends StatelessWidget {
           fontSize: size,
           height: 1.3,
           fontWeight: weight,
-          color: _ink,
+          color: brandInk,
         );
 
     return Semantics(
@@ -64,7 +64,7 @@ class WmCardTile extends StatelessWidget {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [_top, _bottom],
+                colors: [brandTop, brandBottom],
               ),
               boxShadow: const [
                 BoxShadow(

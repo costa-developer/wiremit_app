@@ -17,3 +17,4 @@ export 'src/components/wm_camera_frame.dart';
 export 'src/components/wm_step_indicator.dart';
 export 'src/components/wm_skeleton.dart';
 export 'src/components/wm_avatar.dart';
+export 'src/components/wm_card_thumbnail.dart';
