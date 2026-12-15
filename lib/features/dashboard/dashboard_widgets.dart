@@ -201,10 +201,7 @@ class _Banner extends StatelessWidget {
     // At large text sizes the button moves below the text instead of
     // squeezing it.
     final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    final background = Color.alphaBlend(
-      c.warningContainer.withValues(alpha: 0.6),
-      c.surface,
-    );
+    final background = const Color(0xFFDDEEE6);
 
     final icon = Container(
       width: 40,
@@ -246,7 +243,7 @@ class _Banner extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(WmRadius.card),
-        border: Border.all(color: c.warning.withValues(alpha: 0.25)),
+        border: Border.all(color: const Color(0xFFC5DDD2)),
       ),
       child: stacked
           ? Column(
